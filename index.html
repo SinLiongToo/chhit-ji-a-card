@@ -448,6 +448,69 @@
       font-weight: 600;
     }
 
+    .temple-input {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: var(--input-bg);
+      color: var(--text-main);
+      font-size: 0.96rem;
+      font-weight: 600;
+      font-family: "IansuiFull", "Iansui", "Noto Sans TC", sans-serif;
+    }
+
+    .temple-style-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .temple-style-btn {
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      background: var(--toggle-bg);
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.16s ease;
+    }
+
+    .temple-style-btn:hover {
+      border-color: var(--border-hover);
+      background: var(--toggle-hover);
+    }
+
+    .temple-style-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 3px 8px rgba(140, 45, 25, 0.28);
+    }
+
+    .temple-style-btn .style-tag {
+      font-size: 0.74rem;
+      opacity: 0.85;
+      font-weight: 400;
+    }
+
+    #templeCanvas {
+      max-width: 499px;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.28);
+      cursor: pointer;
+      display: none;
+      user-select: none;
+    }
+
     /* Preview Area */
     .preview-stage {
       background: var(--stage-bg);
@@ -697,8 +760,107 @@
   <main>
     <!-- Left Panel: Controls -->
     <aside class="controls-panel">
-      <!-- 1. Layout Order Controls -->
-      <div class="section-card">
+      <!-- 0. Master Mode Switcher -->
+      <div class="section-card" style="border: 2px solid var(--accent);">
+        <div class="section-title">
+          <span>✦ 選擇圖卡模式</span>
+        </div>
+        <div class="toggle-group" id="appModeGroup">
+          <button type="button" class="toggle-btn active" data-value="bilingual">
+            📖 圖文漢羅對照模式
+          </button>
+          <button type="button" class="toggle-btn" data-value="temple">
+            ⛩️ 廟宇籤詩 (純漢字直式)
+          </button>
+        </div>
+      </div>
+
+      <!-- Temple Mode Specific Controls -->
+      <div class="section-card" id="templeControlCard" style="display: none;">
+        <div class="section-title">
+          <span>⛩️ 廟宇籤詩設定（上方標題・5款道教／籤紙背景）</span>
+        </div>
+
+        <label class="field-label">
+          <span>上方宮廟／籤頭文字（可自由輸入 1～2 行）</span>
+        </label>
+        <div class="control-row">
+          <div>
+            <span class="hint" style="font-size:0.75rem;">第一行（如：咱台灣）</span>
+            <input type="text" class="temple-input" id="templeTitle1Input" value="咱台灣" placeholder="第一行標題..." />
+          </div>
+          <div>
+            <span class="hint" style="font-size:0.75rem;">第二行（如：大成宮）</span>
+            <input type="text" class="temple-input" id="templeTitle2Input" value="大成宮" placeholder="第二行標題..." />
+          </div>
+        </div>
+
+        <div class="inline-font-box">
+          <div class="size-control-bar">
+            <span style="font-size:0.82rem; font-weight:700; white-space:nowrap;">籤頭大小：</span>
+            <div class="stepper-group">
+              <button type="button" class="step-btn" id="templeTitleDecBtn">−</button>
+              <input type="number" class="size-num-input" id="templeTitleSizeNum" min="24" max="86" value="56" />
+              <span class="size-unit">px</span>
+              <button type="button" class="step-btn" id="templeTitleIncBtn">+</button>
+            </div>
+            <input type="range" id="templeTitleSizeRange" min="24" max="86" value="56" />
+          </div>
+        </div>
+
+        <label class="field-label" style="margin-top: 4px;">
+          <span>選擇籤詩背景與道教圖騰（5 樣可選）</span>
+        </label>
+        <div class="temple-style-list" id="templeStyleGroup">
+          <button type="button" class="temple-style-btn active" data-value="classic">
+            <span>📜 1. 古早黃麻籤紙（經典範例原圖款）</span>
+            <span class="style-tag">斑駁古紙・棕框</span>
+          </button>
+          <button type="button" class="temple-style-btn" data-value="bagua">
+            <span>☯️ 2. 太極八卦道籤（太極兩儀＋先天八卦）</span>
+            <span class="style-tag">八卦羅盤・雲雷紋</span>
+          </button>
+          <button type="button" class="temple-style-btn" data-value="talisman">
+            <span>⚡ 3. 天師朱砂符籙（黃符紙＋敕令北斗七星）</span>
+            <span class="style-tag">三清符頭・魁星步罡</span>
+          </button>
+          <button type="button" class="temple-style-btn" data-value="redgold">
+            <span>🧧 4. 宮廟大紅吉籤（灑金紅宣＋燙金太極祥雲）</span>
+            <span class="style-tag">宮廟吉紅・燙金字</span>
+          </button>
+          <button type="button" class="temple-style-btn" data-value="celadon">
+            <span>🏔️ 5. 青玄道觀仙籤（古玉宣紙＋道法自然朱印）</span>
+            <span class="style-tag">道家青玉・篆刻方印</span>
+          </button>
+        </div>
+
+        <label class="field-label" style="margin-top: 4px;">
+          <span>直排方向</span>
+        </label>
+        <div class="toggle-group" id="templeDirGroup">
+          <button type="button" class="toggle-btn active" data-value="ltr">
+            由左至右直排 (如範例圖)
+          </button>
+          <button type="button" class="toggle-btn" data-value="rtl">
+            由右至左直排 (傳統古籍)
+          </button>
+        </div>
+
+        <label class="field-label" style="margin-top: 4px;">
+          <span>🔴 朱砂紅圈重點字（點擊右側籤詩上的字即可加紅圈）</span>
+        </label>
+        <div class="img-actions">
+          <button type="button" class="btn btn-secondary" id="clearCirclesBtn">
+            ⭕ 清除所有紅圈
+          </button>
+          <button type="button" class="btn btn-secondary" id="loadSampleTemplePoemBtn">
+            📋 載入範例籤詩與紅圈
+          </button>
+        </div>
+      </div>
+
+      <!-- 1. Layout Order Controls (Bilingual Mode) -->
+      <div class="section-card" id="bilingualLayoutCard">
         <div class="section-title">
           <span>① 版面位置設定（誰在上下）</span>
         </div>
@@ -754,12 +916,12 @@
       <!-- 2. Text Input & Individual Font Size / Family -->
       <div class="section-card">
         <div class="section-title">
-          <span>② 漢字組與羅馬字組（可各別調字體與大小）</span>
+          <span id="textSectionTitle">② 漢字組與羅馬字組（可各別調字體與大小）</span>
         </div>
 
         <label class="field-label" for="hanziInput">
           <span>漢字組（每行一句）</span>
-          <span class="hint">支援四句七字仔或多行</span>
+          <span class="hint">支援四句七字仔</span>
         </label>
         <div class="inline-font-box">
           <div class="size-control-bar">
@@ -776,44 +938,46 @@
             <span style="font-size:0.82rem; font-weight:700; white-space:nowrap;">漢字字體：</span>
             <select id="hanziFontSelect">
               <option value="'IansuiFull', 'Iansui', '芫荽', sans-serif" selected>🌿 芫荽體（Iansui・教育部台語字型）</option>
+              <option value="'DFKai-SB', 'BiauKai', '標楷體', 'Kaiti TC', 'Noto Serif TC', serif">🖌️ 標楷體 ／ 傳統宮廟籤詩楷書</option>
               <option value="'Noto Serif TC', 'PMingLiU', '新細明體', 'Songti TC', serif">📖 明體 ／ 書卷宋體</option>
-              <option value="'DFKai-SB', 'BiauKai', '標楷體', 'Kaiti TC', serif">🖌️ 標楷體 ／ 傳統楷書</option>
               <option value="'Noto Sans TC', 'Microsoft JhengHei', '微軟正黑體', sans-serif">🔤 黑體 ／ 現代清晰</option>
             </select>
           </div>
         </div>
         <textarea id="hanziInput" placeholder="請輸入漢字組，每行一句..."></textarea>
 
-        <label class="field-label" for="romanInput" style="margin-top:4px;">
-          <span>羅馬字組（白話字 POJ ／ 臺羅）</span>
-          <span class="hint">與漢字逐行對應</span>
-        </label>
-        <div class="inline-font-box">
-          <div class="size-control-bar">
-            <span style="font-size:0.82rem; font-weight:700; white-space:nowrap;">羅馬字大小：</span>
-            <div class="stepper-group">
-              <button type="button" class="step-btn" id="romanDecBtn" title="縮小羅馬字">−</button>
-              <input type="number" class="size-num-input" id="romanSizeNum" min="10" max="64" value="17" />
-              <span class="size-unit">px</span>
-              <button type="button" class="step-btn" id="romanIncBtn" title="放大羅馬字">+</button>
+        <div id="romanBlockWrap" style="display:flex; flex-direction:column; gap:10px;">
+          <label class="field-label" for="romanInput" style="margin-top:4px;">
+            <span>羅馬字組（白話字 POJ ／ 臺羅）</span>
+            <span class="hint">與漢字逐行對應</span>
+          </label>
+          <div class="inline-font-box">
+            <div class="size-control-bar">
+              <span style="font-size:0.82rem; font-weight:700; white-space:nowrap;">羅馬字大小：</span>
+              <div class="stepper-group">
+                <button type="button" class="step-btn" id="romanDecBtn" title="縮小羅馬字">−</button>
+                <input type="number" class="size-num-input" id="romanSizeNum" min="10" max="64" value="17" />
+                <span class="size-unit">px</span>
+                <button type="button" class="step-btn" id="romanIncBtn" title="放大羅馬字">+</button>
+              </div>
+              <input type="range" id="romanSizeRange" min="10" max="64" value="17" />
             </div>
-            <input type="range" id="romanSizeRange" min="10" max="64" value="17" />
+            <div class="size-control-bar">
+              <span style="font-size:0.82rem; font-weight:700; white-space:nowrap;">羅馬字體：</span>
+              <select id="romanFontSelect">
+                <option value="'IansuiFull', 'Iansui', 'Gentium Plus', 'Charis SIL', sans-serif" selected>🌿 芫荽體（Iansui・POJ 調號最佳）</option>
+                <option value="'Gentium Plus', 'Charis SIL', 'Times New Roman', 'Georgia', serif">📖 經典襯線體（Gentium / Times）</option>
+                <option value="'Segoe UI', 'Noto Sans', 'Helvetica Neue', 'Arial', sans-serif">🔤 現代無襯線（Sans-serif）</option>
+                <option value="'Consolas', 'Courier New', monospace">⌨️ 等寬字體（Monospace）</option>
+              </select>
+            </div>
           </div>
-          <div class="size-control-bar">
-            <span style="font-size:0.82rem; font-weight:700; white-space:nowrap;">羅馬字體：</span>
-            <select id="romanFontSelect">
-              <option value="'IansuiFull', 'Iansui', 'Gentium Plus', 'Charis SIL', sans-serif" selected>🌿 芫荽體（Iansui・POJ 調號最佳）</option>
-              <option value="'Gentium Plus', 'Charis SIL', 'Times New Roman', 'Georgia', serif">📖 經典襯線體（Gentium / Times）</option>
-              <option value="'Segoe UI', 'Noto Sans', 'Helvetica Neue', 'Arial', sans-serif">🔤 現代無襯線（Sans-serif）</option>
-              <option value="'Consolas', 'Courier New', monospace">⌨️ 等寬字體（Monospace）</option>
-            </select>
-          </div>
+          <textarea id="romanInput" placeholder="請輸入羅馬字組，每行一句..."></textarea>
         </div>
-        <textarea id="romanInput" placeholder="請輸入羅馬字組，每行一句..."></textarea>
       </div>
 
-      <!-- 3. Image Input -->
-      <div class="section-card">
+      <!-- 3. Image Input (Bilingual Mode) -->
+      <div class="section-card" id="imageInputCard">
         <div class="section-title">
           <span>③ 圖片輸入與調整</span>
         </div>
@@ -840,8 +1004,8 @@
         </div>
       </div>
 
-      <!-- 4. Typography & Theme -->
-      <div class="section-card">
+      <!-- 4. Typography & Theme (Bilingual Mode) -->
+      <div class="section-card" id="bilingualThemeCard">
         <div class="section-title">
           <span>④ 對齊、間距與 Light / Dark 外觀</span>
         </div>
@@ -918,6 +1082,7 @@
         <div id="poemCard" class="align-center">
           <!-- Rendered dynamically -->
         </div>
+        <canvas id="templeCanvas" width="998" height="1508" title="點擊籤詩上的任何漢字，即可加上或取消朱砂紅圈！"></canvas>
       </div>
     </section>
   </main>
@@ -934,12 +1099,26 @@
       "欲予民主難超生。"
     ].join("\n");
 
+    const SAMPLE_TEMPLE_HANZI = [
+      "七月二六票亂投",
+      "關稅大起欲吊脰",
+      "企業員工無路走",
+      "今知家己是草包"
+    ].join("\n");
+
     const DEFAULT_ROMAN = [
       "Tiong-kok thàu-á khí-hoán-chèng,",
       "Kong-khai Tiong-kok ê ok-hêng,",
       "Ká ê sin-bûn oh têng-chheng,",
       "Beh hō͘ bîn-chú lân chhiau-seng."
     ].join("\n");
+
+    const TEMPLE_BG_DATA_URL = "data:image/jpeg;base64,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";
+    const templeBgImg = new Image();
+    templeBgImg.onload = () => {
+      if (state.appMode === "temple") renderTempleSlip();
+    };
+    templeBgImg.src = TEMPLE_BG_DATA_URL;
 
     const THEMES = {
       paper:    { bg: "#fbf8f1", hanzi: "#231f20", roman: "#5c4b45", border: "rgba(140, 45, 25, 0.2)", isDark: false },
@@ -951,6 +1130,7 @@
     };
 
     const state = {
+      appMode: "bilingual",      // 'bilingual' | 'temple'
       uiTheme: "light",          // 'light' | 'dark'
       textOrder: "hanzi-top",    // 'hanzi-top' | 'roman-top'
       imagePos: "img-top",       // 'img-top' | 'img-bottom' | 'img-hide'
@@ -968,13 +1148,35 @@
       bgColor: "#fbf8f1",
       hanziColor: "#231f20",
       romanColor: "#5c4b45",
-      borderColor: "rgba(140, 45, 25, 0.2)"
+      borderColor: "rgba(140, 45, 25, 0.2)",
+      // Temple Fortune Slip state
+      templeTitle1: "咱台灣",
+      templeTitle2: "大成宮",
+      templeTitleSize: 56,
+      templeStyle: "classic",    // 'classic' | 'bagua' | 'talisman' | 'redgold' | 'celadon'
+      templeDir: "ltr",          // 'ltr' | 'rtl'
+      templeCircles: new Set(["0,2", "0,3", "0,5", "0,6"]), // "col,row" coordinates
+      templeHitBoxes: []
     };
 
     // DOM Elements
     const hanziInput = document.getElementById("hanziInput");
     const romanInput = document.getElementById("romanInput");
     const poemCard = document.getElementById("poemCard");
+    const templeCanvas = document.getElementById("templeCanvas");
+    const templeControlCard = document.getElementById("templeControlCard");
+    const bilingualLayoutCard = document.getElementById("bilingualLayoutCard");
+    const romanBlockWrap = document.getElementById("romanBlockWrap");
+    const imageInputCard = document.getElementById("imageInputCard");
+    const bilingualThemeCard = document.getElementById("bilingualThemeCard");
+    const textSectionTitle = document.getElementById("textSectionTitle");
+    const stageStatus = document.getElementById("stageStatus");
+    const templeTitle1Input = document.getElementById("templeTitle1Input");
+    const templeTitle2Input = document.getElementById("templeTitle2Input");
+    const templeTitleSizeRange = document.getElementById("templeTitleSizeRange");
+    const templeTitleSizeNum = document.getElementById("templeTitleSizeNum");
+    const templeTitleDecBtn = document.getElementById("templeTitleDecBtn");
+    const templeTitleIncBtn = document.getElementById("templeTitleIncBtn");
     const imageFileInput = document.getElementById("imageFileInput");
     const uploadDropZone = document.getElementById("uploadDropZone");
     const imgWidthRange = document.getElementById("imgWidthRange");
@@ -1276,12 +1478,447 @@
       } else {
         poemCard.appendChild(textBlock);
       }
+
+      if (state.appMode === "temple") {
+        renderTempleSlip();
+      }
     }
 
-    // Render high-resolution PNG Canvas directly from DOM geometry
+    // Draw Yin-Yang Taiji Symbol at (cx, cy, radius)
+    function drawTaijiSymbol(ctx, cx, cy, r, darkColor, lightColor) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      // Outer circle
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0, Math.PI * 2);
+      ctx.fillStyle = lightColor;
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = darkColor;
+      ctx.stroke();
+
+      // Dark half S-curve
+      ctx.beginPath();
+      ctx.arc(0, 0, r, -Math.PI / 2, Math.PI / 2, false);
+      ctx.arc(0, r / 2, r / 2, Math.PI / 2, -Math.PI / 2, false);
+      ctx.arc(0, -r / 2, r / 2, Math.PI / 2, -Math.PI / 2, true);
+      ctx.closePath();
+      ctx.fillStyle = darkColor;
+      ctx.fill();
+
+      // Two small eye dots
+      ctx.beginPath();
+      ctx.arc(0, -r / 2, r * 0.14, 0, Math.PI * 2);
+      ctx.fillStyle = darkColor;
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(0, r / 2, r * 0.14, 0, Math.PI * 2);
+      ctx.fillStyle = lightColor;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Draw Eight Trigrams (Bagua) Wheel around (cx, cy, radius)
+    function drawBaguaWheel(ctx, cx, cy, r, strokeColor) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.strokeStyle = strokeColor;
+      ctx.fillStyle = strokeColor;
+
+      // Outer octagonal rings
+      for (const scale of [1.0, 0.92, 0.56]) {
+        ctx.beginPath();
+        for (let i = 0; i < 8; i++) {
+          const ang = (i * Math.PI) / 4 + Math.PI / 8;
+          const px = Math.cos(ang) * r * scale;
+          const py = Math.sin(ang) * r * scale;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.lineWidth = scale === 1.0 ? 4 : 2;
+        ctx.stroke();
+      }
+
+      // Former Heaven (先天八卦) Trigram 3-bar patterns: [top, mid, bot] (1=yang solid, 0=yin broken)
+      const trigrams = [
+        { bars: [1, 1, 1], name: "乾" }, // South / Top
+        { bars: [0, 1, 1], name: "巽" },
+        { bars: [0, 1, 0], name: "坎" },
+        { bars: [1, 0, 0], name: "艮" },
+        { bars: [0, 0, 0], name: "坤" },
+        { bars: [0, 0, 1], name: "震" },
+        { bars: [1, 0, 1], name: "離" },
+        { bars: [1, 1, 0], name: "兌" }
+      ];
+
+      trigrams.forEach((tg, i) => {
+        ctx.save();
+        ctx.rotate((i * Math.PI) / 4);
+        const barW = r * 0.24;
+        const barH = 6;
+        const baseR = -r * 0.64;
+        tg.bars.forEach((isYang, bIdx) => {
+          const y = baseR - bIdx * 15;
+          if (isYang) {
+            ctx.fillRect(-barW / 2, y - barH / 2, barW, barH);
+          } else {
+            const seg = barW * 0.42;
+            ctx.fillRect(-barW / 2, y - barH / 2, seg, barH);
+            ctx.fillRect(barW / 2 - seg, y - barH / 2, seg, barH);
+          }
+        });
+        ctx.restore();
+      });
+
+      ctx.restore();
+    }
+
+    // Draw Big Dipper 7-Star Taoist Constellation (北斗七星步罡圖)
+    function drawBigDipper(ctx, cx, cy, color) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = 3;
+
+      const stars = [
+        { x: -160, y: -230, r: 9 }, // 天樞
+        { x: -75,  y: -250, r: 8 }, // 天璇
+        { x: -45,  y: -155, r: 8 }, // 天璣
+        { x: -120, y: -115, r: 9 }, // 天權
+        { x: -55,  y: -20,  r: 8 }, // 玉衡
+        { x:  40,  y:  75,  r: 9 }, // 開陽
+        { x: 155,  y: 120,  r: 10 } // 搖光
+      ];
+
+      // Astral connecting lines
+      ctx.beginPath();
+      stars.forEach((s, idx) => {
+        if (idx === 0) ctx.moveTo(s.x, s.y);
+        else ctx.lineTo(s.x, s.y);
+      });
+      // Close bowl (天權 -> 天樞)
+      ctx.moveTo(stars[3].x, stars[3].y);
+      ctx.lineTo(stars[0].x, stars[0].y);
+      ctx.stroke();
+
+      // Star halos
+      stars.forEach(s => {
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r + 7, 0, Math.PI * 2);
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+
+    // Draw Corner Taoist Cloud-Thunder Meanders (雲雷角花)
+    function drawCornerOrnaments(ctx, x0, y0, x1, y1, color) {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 3;
+      const s = 38;
+      const corners = [
+        [x0 + 12, y0 + 12, 1, 1],
+        [x1 - 12, y0 + 12, -1, 1],
+        [x0 + 12, y1 - 12, 1, -1],
+        [x1 - 12, y1 - 12, -1, -1]
+      ];
+      corners.forEach(([cx, cy, dx, dy]) => {
+        ctx.beginPath();
+        ctx.moveTo(cx, cy + dy * s);
+        ctx.lineTo(cx, cy);
+        ctx.lineTo(cx + dx * s, cy);
+        ctx.moveTo(cx + dx * 10, cy + dy * (s * 0.65));
+        ctx.lineTo(cx + dx * 10, cy + dy * 10);
+        ctx.lineTo(cx + dx * (s * 0.65), cy + dy * 10);
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+
+    // Render the Temple Fortune Slip on #templeCanvas (998 x 1508 2x resolution)
+    async function renderTempleSlip() {
+      if (!templeCanvas) return;
+      const ctx = templeCanvas.getContext("2d");
+      const W = 998;
+      const H = 1508;
+      ctx.clearRect(0, 0, W, H);
+
+      // 1. Base Parchment Image
+      if (templeBgImg && templeBgImg.complete && templeBgImg.naturalWidth > 0) {
+        ctx.drawImage(templeBgImg, 0, 0, W, H);
+      } else {
+        ctx.fillStyle = "#dfb877";
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      const styleKey = state.templeStyle;
+      let inkColor = "#14110e";
+      let circleColor = "#cc1b12";
+      let frameColor = "#a86418";
+
+      // 2. Style-specific Background Tints, Frames & Taoist Symbols
+      if (styleKey === "classic") {
+        // Style 1: Original Classic Parchment (咱台灣 大成宮 exact match)
+        inkColor = "#110f0c";
+        circleColor = "#d11a10";
+      } else if (styleKey === "bagua") {
+        // Style 2: 太極八卦道籤 (Taiji + Eight Trigrams Wheel + Corner Meanders)
+        frameColor = "rgba(122, 63, 14, 0.72)";
+        ctx.save();
+        ctx.strokeStyle = frameColor;
+        ctx.lineWidth = 3;
+        ctx.strokeRect(52, 68, W - 104, H - 136);
+        drawCornerOrnaments(ctx, 44, 58, W - 44, 490, "rgba(122, 63, 14, 0.45)");
+        drawCornerOrnaments(ctx, 44, 504, W - 44, H - 56, "rgba(122, 63, 14, 0.45)");
+
+        // Watermark in poem body: Bagua Wheel + Taiji
+        drawBaguaWheel(ctx, W / 2, 990, 270, "rgba(122, 63, 14, 0.13)");
+        drawTaijiSymbol(ctx, W / 2, 990, 115, "rgba(122, 63, 14, 0.14)", "rgba(255, 243, 214, 0.18)");
+
+        // Small Taiji symbols in top header corners
+        drawTaijiSymbol(ctx, 128, 145, 34, "rgba(122, 63, 14, 0.22)", "rgba(255, 243, 214, 0.25)");
+        drawTaijiSymbol(ctx, W - 128, 145, 34, "rgba(122, 63, 14, 0.22)", "rgba(255, 243, 214, 0.25)");
+        ctx.restore();
+      } else if (styleKey === "talisman") {
+        // Style 3: 天師朱砂符籙 (Yellow Talisman Paper + Cinnabar Red Frame + 敕令 + Big Dipper)
+        ctx.save();
+        ctx.fillStyle = "rgba(255, 215, 64, 0.26)";
+        ctx.fillRect(0, 0, W, H);
+
+        const cinnabar = "#a61c14";
+        ctx.strokeStyle = cinnabar;
+        ctx.lineWidth = 14;
+        ctx.strokeRect(40, 54, W - 80, H - 108);
+        ctx.lineWidth = 3;
+        ctx.strokeRect(56, 70, W - 112, H - 140);
+        ctx.beginPath();
+        ctx.lineWidth = 12;
+        ctx.moveTo(40, 496);
+        ctx.lineTo(W - 40, 496);
+        ctx.stroke();
+
+        drawCornerOrnaments(ctx, 56, 70, W - 56, 490, "rgba(166, 28, 20, 0.5)");
+        drawCornerOrnaments(ctx, 56, 504, W - 56, H - 70, "rgba(166, 28, 20, 0.5)");
+
+        // Taoist Three Pure Ones (三清符頭 V V V) & 敕令 Seal Watermark
+        ctx.fillStyle = "rgba(166, 28, 20, 0.16)";
+        ctx.strokeStyle = "rgba(166, 28, 20, 0.18)";
+        for (const dx of [-55, 0, 55]) {
+          ctx.beginPath();
+          ctx.arc(W / 2 + dx, 108, 12, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.font = "700 68px 'DFKai-SB', 'BiauKai', '標楷體', serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("敕 令", W / 2, 600);
+        ctx.lineWidth = 3;
+        ctx.strokeRect(W / 2 - 110, 552, 220, 96);
+
+        // Big Dipper 7-Star Constellation Watermark
+        drawBigDipper(ctx, W / 2, 1020, "rgba(166, 28, 20, 0.16)");
+        drawBaguaWheel(ctx, W / 2, 1020, 250, "rgba(166, 28, 20, 0.09)");
+        ctx.restore();
+        inkColor = "#1a0d0a";
+        circleColor = "#c4150c";
+      } else if (styleKey === "redgold") {
+        // Style 4: 宮廟大紅吉籤 (Temple Vermilion Red + Gold Leaf + Imperial Gold Text)
+        ctx.save();
+        ctx.globalCompositeOperation = "multiply";
+        ctx.fillStyle = "#8f1d16";
+        ctx.fillRect(0, 0, W, H);
+        ctx.globalCompositeOperation = "source-over";
+
+        // Gold leaf flecks (灑金)
+        ctx.fillStyle = "rgba(246, 211, 108, 0.25)";
+        let seed = 1337;
+        for (let i = 0; i < 140; i++) {
+          seed = (seed * 16807) % 2147483647;
+          const gx = (seed % (W - 80)) + 40;
+          seed = (seed * 16807) % 2147483647;
+          const gy = (seed % (H - 80)) + 40;
+          const gr = (i % 4) + 1.5;
+          ctx.beginPath();
+          ctx.arc(gx, gy, gr, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        const goldFrame = "#e8c266";
+        ctx.strokeStyle = goldFrame;
+        ctx.lineWidth = 12;
+        ctx.strokeRect(40, 54, W - 80, H - 108);
+        ctx.lineWidth = 3;
+        ctx.strokeRect(56, 70, W - 112, H - 140);
+        ctx.beginPath();
+        ctx.lineWidth = 10;
+        ctx.moveTo(40, 496);
+        ctx.lineTo(W - 40, 496);
+        ctx.stroke();
+
+        drawCornerOrnaments(ctx, 56, 70, W - 56, 490, "rgba(232, 194, 102, 0.55)");
+        drawCornerOrnaments(ctx, 56, 504, W - 56, H - 70, "rgba(232, 194, 102, 0.55)");
+        drawBaguaWheel(ctx, W / 2, 990, 265, "rgba(232, 194, 102, 0.14)");
+        drawTaijiSymbol(ctx, W / 2, 990, 110, "rgba(232, 194, 102, 0.16)", "rgba(120, 15, 10, 0.25)");
+        ctx.restore();
+
+        inkColor = "#fce6a4";
+        circleColor = "#ffffff";
+      } else if (styleKey === "celadon") {
+        // Style 5: 青玄道觀仙籤 (Celadon Jade Xuan Paper + 道法自然 Vermilion Seal)
+        ctx.save();
+        ctx.fillStyle = "rgba(222, 234, 224, 0.78)";
+        ctx.fillRect(0, 0, W, H);
+
+        const jadeInk = "#2e423b";
+        ctx.strokeStyle = jadeInk;
+        ctx.lineWidth = 12;
+        ctx.strokeRect(40, 54, W - 80, H - 108);
+        ctx.lineWidth = 3;
+        ctx.strokeRect(56, 70, W - 112, H - 140);
+        ctx.beginPath();
+        ctx.lineWidth = 10;
+        ctx.moveTo(40, 496);
+        ctx.lineTo(W - 40, 496);
+        ctx.stroke();
+
+        drawCornerOrnaments(ctx, 56, 70, W - 56, 490, "rgba(46, 66, 59, 0.4)");
+        drawCornerOrnaments(ctx, 56, 504, W - 56, H - 70, "rgba(46, 66, 59, 0.4)");
+        drawBaguaWheel(ctx, W / 2, 990, 260, "rgba(46, 66, 59, 0.09)");
+        drawTaijiSymbol(ctx, W / 2, 990, 108, "rgba(46, 66, 59, 0.11)", "rgba(255, 255, 255, 0.22)");
+
+        // Cinnabar Seal Stamp (道法自然)
+        const sx = W - 158, sy = 365, sw = 82, sh = 82;
+        ctx.fillStyle = "rgba(182, 32, 22, 0.82)";
+        ctx.fillRect(sx, sy, sw, sh);
+        ctx.strokeStyle = "#f2f5f1";
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(sx + 5, sy + 5, sw - 10, sh - 10);
+        ctx.fillStyle = "#f2f5f1";
+        ctx.font = "700 28px 'DFKai-SB', 'BiauKai', '標楷體', serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("道法", sx + sw / 2, sy + 26);
+        ctx.fillText("自然", sx + sw / 2, sy + 58);
+        ctx.restore();
+
+        inkColor = "#182420";
+        circleColor = "#c71f16";
+      }
+
+      // 3. Draw Top Header (1 or 2 lines, e.g., "咱台灣" / "大成宮")
+      ctx.save();
+      const t1 = (state.templeTitle1 || "").trim();
+      const t2 = (state.templeTitle2 || "").trim();
+      const headerPx = Math.round(state.templeTitleSize * 2.15);
+      const headerFont = `'DFKai-SB', 'BiauKai', '標楷體', 'Kaiti TC', ${state.hanziFont}`;
+      ctx.font = `700 ${headerPx}px ${headerFont}`;
+      ctx.fillStyle = inkColor;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      function drawSpacedHorizontalText(text, centerX, centerY, spacing) {
+        const chars = Array.from(text);
+        if (chars.length === 0) return;
+        const totalW = (chars.length - 1) * spacing;
+        const startX = centerX - totalW / 2;
+        chars.forEach((ch, idx) => {
+          ctx.fillText(ch, startX + idx * spacing, centerY);
+        });
+      }
+
+      const charSpacing = headerPx * 1.16;
+      if (t1 && t2) {
+        drawSpacedHorizontalText(t1, W / 2, 195, charSpacing);
+        drawSpacedHorizontalText(t2, W / 2, 375, charSpacing);
+      } else if (t1 || t2) {
+        drawSpacedHorizontalText(t1 || t2, W / 2, 285, charSpacing);
+      }
+      ctx.restore();
+
+      // 4. Parse 4 Vertical Lines of Hanzi (stripping punctuation for clean vertical grid)
+      const rawLines = state.hanziText.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      const puncStrip = /[，。、！？；：「」『』（）—…,.!?;:()\s]/g;
+      const cleanCols = rawLines.map(line => Array.from(line.replace(puncStrip, "")));
+
+      const numCols = Math.max(1, cleanCols.length);
+      const maxRows = Math.max(7, ...cleanCols.map(c => c.length));
+
+      // Column X positions across [215 .. 783]
+      const colStartX = 225;
+      const colEndX = 773;
+      const rowStartY = 588;
+      const rowEndY = 1368;
+
+      const bodyPx = Math.round(state.hanziSize * 2.55);
+      const bodyFont = `'DFKai-SB', 'BiauKai', '標楷體', 'Kaiti TC', ${state.hanziFont}`;
+      ctx.save();
+      ctx.font = `600 ${bodyPx}px ${bodyFont}`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      state.templeHitBoxes = [];
+
+      for (let c = 0; c < numCols; c++) {
+        const displayCol = state.templeDir === "rtl" ? (numCols - 1 - c) : c;
+        const cx = numCols === 1
+          ? W / 2
+          : colStartX + (displayCol * (colEndX - colStartX)) / (numCols - 1);
+
+        const colChars = cleanCols[c] || [];
+        for (let r = 0; r < colChars.length; r++) {
+          const cy = maxRows <= 1
+            ? (rowStartY + rowEndY) / 2
+            : rowStartY + (r * (rowEndY - rowStartY)) / (maxRows - 1);
+
+          const ch = colChars[r];
+          ctx.fillStyle = inkColor;
+          ctx.fillText(ch, cx, cy);
+
+          const circleRadius = Math.max(48, bodyPx * 0.66);
+          state.templeHitBoxes.push({
+            key: `${c},${r}`,
+            cx,
+            cy,
+            r: circleRadius
+          });
+
+          // Draw hand-drawn style Vermilion Red Circle if active
+          if (state.templeCircles.has(`${c},${r}`)) {
+            ctx.save();
+            ctx.strokeStyle = circleColor;
+            ctx.lineWidth = 4.2;
+            ctx.beginPath();
+            ctx.arc(cx, cy - 2, circleRadius, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // Subtle second brush pass for authentic hand-circled look
+            ctx.globalAlpha = 0.55;
+            ctx.lineWidth = 2.4;
+            ctx.beginPath();
+            ctx.ellipse(cx + 1.5, cy - 1, circleRadius * 1.02, circleRadius * 0.97, 0.18, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+      }
+      ctx.restore();
+    }
+
+    // Render high-resolution PNG Canvas directly from DOM geometry (or Temple Canvas)
     async function renderCardToCanvas(scale = 2) {
       if (document.fonts && document.fonts.ready) {
         await document.fonts.ready;
+      }
+      if (state.appMode === "temple") {
+        await renderTempleSlip();
+        return templeCanvas;
       }
       const rect = poemCard.getBoundingClientRect();
       const canvas = document.createElement("canvas");
@@ -1371,6 +2008,119 @@
     setupToggleGroup("textOrderGroup", "textOrder");
     setupToggleGroup("imagePosGroup", "imagePos");
     setupToggleGroup("alignModeGroup", "alignMode");
+    setupToggleGroup("templeDirGroup", "templeDir");
+
+    // Master Mode Switcher (Bilingual vs Temple Fortune Slip)
+    function setAppMode(mode) {
+      state.appMode = mode === "temple" ? "temple" : "bilingual";
+      document.querySelectorAll("#appModeGroup .toggle-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.value === state.appMode);
+      });
+
+      const isTemple = state.appMode === "temple";
+      templeControlCard.style.display = isTemple ? "flex" : "none";
+      bilingualLayoutCard.style.display = isTemple ? "none" : "flex";
+      romanBlockWrap.style.display = isTemple ? "none" : "flex";
+      imageInputCard.style.display = isTemple ? "none" : "flex";
+      bilingualThemeCard.style.display = isTemple ? "none" : "flex";
+      poemCard.style.display = isTemple ? "none" : "flex";
+      templeCanvas.style.display = isTemple ? "block" : "none";
+
+      if (isTemple) {
+        textSectionTitle.textContent = "② 輸入直式籤詩七字仔（純漢字）";
+        stageStatus.textContent = "⛩️ 廟宇籤詩模式：點擊籤詩上的任何漢字即可加上／取消「朱砂紅圈」！";
+      } else {
+        textSectionTitle.textContent = "② 漢字組與羅馬字組（可各別調字體與大小）";
+        stageStatus.textContent = "即時預覽（右上角可一鍵切換 Light / Dark Mode，修改設定會即時更新）";
+      }
+      renderCard();
+    }
+
+    document.querySelectorAll("#appModeGroup .toggle-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        setAppMode(btn.dataset.value);
+      });
+    });
+
+    // Temple Header Title & Size Controls
+    templeTitle1Input.addEventListener("input", () => {
+      state.templeTitle1 = templeTitle1Input.value;
+      renderTempleSlip();
+    });
+
+    templeTitle2Input.addEventListener("input", () => {
+      state.templeTitle2 = templeTitle2Input.value;
+      renderTempleSlip();
+    });
+
+    function setTempleTitleSize(val) {
+      const clamped = Math.max(24, Math.min(86, Number(val) || 56));
+      state.templeTitleSize = clamped;
+      templeTitleSizeRange.value = clamped;
+      templeTitleSizeNum.value = clamped;
+      renderTempleSlip();
+    }
+
+    templeTitleSizeRange.addEventListener("input", () => setTempleTitleSize(templeTitleSizeRange.value));
+    templeTitleSizeNum.addEventListener("input", () => setTempleTitleSize(templeTitleSizeNum.value));
+    templeTitleDecBtn.addEventListener("click", () => setTempleTitleSize(state.templeTitleSize - 2));
+    templeTitleIncBtn.addEventListener("click", () => setTempleTitleSize(state.templeTitleSize + 2));
+
+    // 5 Temple & Taoist Background Styles
+    document.querySelectorAll("#templeStyleGroup .temple-style-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#templeStyleGroup .temple-style-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.templeStyle = btn.dataset.value;
+        renderTempleSlip();
+      });
+    });
+
+    // Click on Temple Canvas to toggle Vermilion Red Circle on any character
+    templeCanvas.addEventListener("click", (e) => {
+      const rect = templeCanvas.getBoundingClientRect();
+      const scaleX = templeCanvas.width / rect.width;
+      const scaleY = templeCanvas.height / rect.height;
+      const clickX = (e.clientX - rect.left) * scaleX;
+      const clickY = (e.clientY - rect.top) * scaleY;
+
+      let closestKey = null;
+      let minDist = Infinity;
+      for (const box of state.templeHitBoxes) {
+        const dist = Math.hypot(clickX - box.cx, clickY - box.cy);
+        if (dist <= box.r * 1.15 && dist < minDist) {
+          minDist = dist;
+          closestKey = box.key;
+        }
+      }
+
+      if (closestKey) {
+        if (state.templeCircles.has(closestKey)) {
+          state.templeCircles.delete(closestKey);
+        } else {
+          state.templeCircles.add(closestKey);
+        }
+        renderTempleSlip();
+      }
+    });
+
+    document.getElementById("clearCirclesBtn").addEventListener("click", () => {
+      state.templeCircles.clear();
+      renderTempleSlip();
+      showToast("已清除所有紅圈");
+    });
+
+    document.getElementById("loadSampleTemplePoemBtn").addEventListener("click", () => {
+      state.templeTitle1 = "咱台灣";
+      state.templeTitle2 = "大成宮";
+      templeTitle1Input.value = "咱台灣";
+      templeTitle2Input.value = "大成宮";
+      state.hanziText = SAMPLE_TEMPLE_HANZI;
+      hanziInput.value = SAMPLE_TEMPLE_HANZI;
+      state.templeCircles = new Set(["0,4", "0,5", "0,6", "1,0", "1,1", "1,2", "1,3", "3,5", "3,6"]);
+      renderCard();
+      showToast("已載入範例籤詩（咱台灣大成宮）與紅圈！");
+    });
 
     // Text inputs
     hanziInput.value = state.hanziText;
