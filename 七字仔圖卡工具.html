@@ -770,27 +770,27 @@
             📖 圖文漢羅對照模式
           </button>
           <button type="button" class="toggle-btn" data-value="temple">
-            ⛩️ 廟宇籤詩 (純漢字直式)
+            ⛩️ 籤詩／長輩圖 (純漢字直式)
           </button>
         </div>
       </div>
 
-      <!-- Temple Mode Specific Controls -->
+      <!-- Temple / Elder Meme Mode Specific Controls -->
       <div class="section-card" id="templeControlCard" style="display: none;">
         <div class="section-title">
-          <span>⛩️ 廟宇籤詩設定（上方標題・5款道教／籤紙背景）</span>
+          <span>⛩️ 直式籤詩 ＆ 🪷 長輩圖設定</span>
         </div>
 
         <label class="field-label">
-          <span>上方宮廟／籤頭文字（可自由輸入 1～2 行）</span>
+          <span>上方宮廟／長輩圖標題（可自由輸入 1～2 行）</span>
         </label>
         <div class="control-row">
           <div>
-            <span class="hint" style="font-size:0.75rem;">第一行（如：咱台灣）</span>
+            <span class="hint" style="font-size:0.75rem;">第一行（如：咱台灣／早安吉祥）</span>
             <input type="text" class="temple-input" id="templeTitle1Input" value="咱台灣" placeholder="第一行標題..." />
           </div>
           <div>
-            <span class="hint" style="font-size:0.75rem;">第二行（如：大成宮）</span>
+            <span class="hint" style="font-size:0.75rem;">第二行（如：大成宮／平安喜樂）</span>
             <input type="text" class="temple-input" id="templeTitle2Input" value="大成宮" placeholder="第二行標題..." />
           </div>
         </div>
@@ -809,7 +809,7 @@
         </div>
 
         <label class="field-label" style="margin-top: 4px;">
-          <span>選擇籤詩背景與道教圖騰（5 樣可選）</span>
+          <span>① 廟宇道教籤詩背景（5 款）</span>
         </label>
         <div class="temple-style-list" id="templeStyleGroup">
           <button type="button" class="temple-style-btn active" data-value="classic">
@@ -832,6 +832,52 @@
             <span>🏔️ 5. 青玄道觀仙籤（古玉宣紙＋道法自然朱印）</span>
             <span class="style-tag">道家青玉・篆刻方印</span>
           </button>
+
+          <label class="field-label" style="margin-top: 6px;">
+            <span>② 經典台灣長輩圖背景與圖騰（5 款）</span>
+          </label>
+          <button type="button" class="temple-style-btn" data-value="elder_lotus">
+            <span>🪷 6. 蓮花佛光長輩圖（粉紅蓮花＋萬丈佛光）</span>
+            <span class="style-tag">荷塘蓮花・金邊紅字</span>
+          </button>
+          <button type="button" class="temple-style-btn" data-value="elder_peony">
+            <span>🌺 7. 花開富貴牡丹圖（大紅牡丹＋金蝶飛舞）</span>
+            <span class="style-tag">富貴牡丹・喜慶立體字</span>
+          </button>
+          <button type="button" class="temple-style-btn" data-value="elder_sunrise">
+            <span>🌅 8. 日出高山雲海圖（旭日東昇＋層巒仙鶴）</span>
+            <span class="style-tag">阿里山晨曦・松鶴延年</span>
+          </button>
+          <button type="button" class="temple-style-btn" data-value="elder_tea">
+            <span>🍵 9. 溫馨奉茶金元寶（清香熱茶＋招財大元寶）</span>
+            <span class="style-tag">奉茶招財・寒梅報春</span>
+          </button>
+          <button type="button" class="temple-style-btn" data-value="elder_rainbow">
+            <span>🌈 10. 七彩霓虹認同分享（彩虹星芒＋愛心玫瑰）</span>
+            <span class="style-tag">炫彩霓虹・認同請分享</span>
+          </button>
+        </div>
+
+        <div class="control-row" style="margin-top: 4px;">
+          <div>
+            <label class="field-label" style="margin-bottom:4px;"><span>字體立體描邊特效</span></label>
+            <select id="templeTextEffectSelect">
+              <option value="auto" selected>自動（依籤詩／長輩圖）</option>
+              <option value="elder">✨ 長輩圖立體金黃鑲邊字</option>
+              <option value="plain">🖌️ 傳統書法純色墨字</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" style="margin-bottom:4px;"><span>吉祥印章／長輩圖貼紙</span></label>
+            <select id="templeStampSelect">
+              <option value="auto" selected>自動搭配</option>
+              <option value="share">💬 認同請分享（長輩圖金牌）</option>
+              <option value="peace">🪷 平安喜樂（吉祥紅印）</option>
+              <option value="morning">☀️ 早安吉祥（福氣圓印）</option>
+              <option value="tao">☯️ 道法自然（朱砂篆印）</option>
+              <option value="none">🚫 不顯示印章</option>
+            </select>
+          </div>
         </div>
 
         <label class="field-label" style="margin-top: 4px;">
@@ -1149,11 +1195,13 @@
       hanziColor: "#231f20",
       romanColor: "#5c4b45",
       borderColor: "rgba(140, 45, 25, 0.2)",
-      // Temple Fortune Slip state
+      // Temple Fortune Slip & Elder Meme state
       templeTitle1: "咱台灣",
       templeTitle2: "大成宮",
       templeTitleSize: 56,
-      templeStyle: "classic",    // 'classic' | 'bagua' | 'talisman' | 'redgold' | 'celadon'
+      templeStyle: "classic",    // 'classic'|'bagua'|'talisman'|'redgold'|'celadon'|'elder_lotus'|'elder_peony'|'elder_sunrise'|'elder_tea'|'elder_rainbow'
+      templeTextEffect: "auto",  // 'auto' | 'elder' | 'plain'
+      templeStamp: "auto",       // 'auto' | 'share' | 'peace' | 'morning' | 'tao' | 'none'
       templeDir: "ltr",          // 'ltr' | 'rtl'
       templeCircles: new Set(["0,2", "0,3", "0,5", "0,6"]), // "col,row" coordinates
       templeHitBoxes: []
@@ -1177,6 +1225,8 @@
     const templeTitleSizeNum = document.getElementById("templeTitleSizeNum");
     const templeTitleDecBtn = document.getElementById("templeTitleDecBtn");
     const templeTitleIncBtn = document.getElementById("templeTitleIncBtn");
+    const templeTextEffectSelect = document.getElementById("templeTextEffectSelect");
+    const templeStampSelect = document.getElementById("templeStampSelect");
     const imageFileInput = document.getElementById("imageFileInput");
     const uploadDropZone = document.getElementById("uploadDropZone");
     const imgWidthRange = document.getElementById("imgWidthRange");
@@ -1642,7 +1692,321 @@
       ctx.restore();
     }
 
-    // Render the Temple Fortune Slip on #templeCanvas (998 x 1508 2x resolution)
+    // Draw Blooming Lotus Flower (蓮花圖騰)
+    function drawLotusFlower(ctx, cx, cy, scale, alpha = 1) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(scale, scale);
+      ctx.globalAlpha = alpha;
+
+      // Lotus Green Pad (翠綠荷葉)
+      const padGrad = ctx.createRadialGradient(0, 45, 10, 0, 45, 220);
+      padGrad.addColorStop(0, "#4ea865");
+      padGrad.addColorStop(1, "#1e6b38");
+      ctx.fillStyle = padGrad;
+      ctx.beginPath();
+      ctx.ellipse(0, 48, 210, 62, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,0.35)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Pad veins & dew drops
+      ctx.strokeStyle = "rgba(180, 240, 190, 0.35)";
+      for (let i = -3; i <= 3; i++) {
+        ctx.beginPath();
+        ctx.moveTo(0, 48);
+        ctx.lineTo(i * 55, 48 + (Math.abs(i) % 2 === 0 ? 35 : -25));
+        ctx.stroke();
+      }
+
+      // Outer & Inner Lotus Petals (多層粉紅蓮花瓣)
+      const petalAngles = [-1.15, -0.8, -0.45, 0.45, 0.8, 1.15, -0.6, -0.28, 0.28, 0.6, 0];
+      petalAngles.forEach((ang, idx) => {
+        ctx.save();
+        ctx.rotate(ang);
+        const isInner = idx >= 6;
+        const pH = isInner ? 135 : 155;
+        const pW = isInner ? 44 : 50;
+        const pGrad = ctx.createLinearGradient(0, 10, 0, -pH);
+        pGrad.addColorStop(0, "#fff6f9");
+        pGrad.addColorStop(0.45, "#ff9ec4");
+        pGrad.addColorStop(1, "#e01e68");
+        ctx.fillStyle = pGrad;
+        ctx.strokeStyle = "#fff07c";
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(0, 15);
+        ctx.bezierCurveTo(-pW, -pH * 0.3, -pW * 0.85, -pH * 0.82, 0, -pH);
+        ctx.bezierCurveTo(pW * 0.85, -pH * 0.82, pW, -pH * 0.3, 0, 15);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      // Golden Lotus Seed Pod Center (金色蓮蓬)
+      ctx.fillStyle = "#f9c823";
+      ctx.beginPath();
+      ctx.ellipse(0, -18, 34, 15, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Draw Blooming Peony Flower (富貴大牡丹花圖騰)
+    function drawPeonyFlower(ctx, cx, cy, radius, mainColor, lightColor, alpha = 1) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.globalAlpha = alpha;
+
+      // Green leaves behind peony
+      for (let i = 0; i < 5; i++) {
+        ctx.save();
+        ctx.rotate((i * Math.PI * 2) / 5 + 0.3);
+        ctx.fillStyle = "#246e35";
+        ctx.strokeStyle = "#8fd694";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(radius * 0.85, 0, radius * 0.45, radius * 0.22, 0.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 3 Concentric layers of ruffled peony petals
+      for (let layer = 3; layer >= 1; layer--) {
+        const count = layer * 5 + 3;
+        const r = radius * (layer / 3);
+        for (let i = 0; i < count; i++) {
+          ctx.save();
+          ctx.rotate((i * Math.PI * 2) / count + layer * 0.4);
+          const grad = ctx.createRadialGradient(0, 0, r * 0.1, 0, -r * 0.5, r);
+          grad.addColorStop(0, lightColor);
+          grad.addColorStop(0.6, mainColor);
+          grad.addColorStop(1, "#6e051c");
+          ctx.fillStyle = grad;
+          ctx.strokeStyle = "#ffe680";
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.arc(0, -r * 0.45, r * 0.48, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      // Golden stamen center (金蕊)
+      ctx.fillStyle = "#ffd700";
+      ctx.beginPath();
+      ctx.arc(0, 0, radius * 0.22, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#b87300";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Draw Golden Butterfly (飛舞金蝶)
+    function drawGoldenButterfly(ctx, cx, cy, scale, rot) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(rot);
+      ctx.scale(scale, scale);
+      ctx.fillStyle = "rgba(255, 215, 50, 0.85)";
+      ctx.strokeStyle = "#a83800";
+      ctx.lineWidth = 2;
+      for (const s of [-1, 1]) {
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.bezierCurveTo(s * 45, -45, s * 55, 10, 0, 12);
+        ctx.bezierCurveTo(s * 40, 20, s * 30, 50, 0, 24);
+        ctx.fill();
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // Draw Teacup & Golden Ingot (奉茶瓷杯＋招財金元寶)
+    function drawTeacupAndIngot(ctx, W, H) {
+      ctx.save();
+      // 1. Golden Ingot (招財大金元寶 at bottom-right)
+      const ix = 760, iy = 1350;
+      ctx.save();
+      ctx.translate(ix, iy);
+      // Ingot center dome
+      const domeGrad = ctx.createRadialGradient(-15, -45, 8, 0, -25, 85);
+      domeGrad.addColorStop(0, "#fff9b0");
+      domeGrad.addColorStop(0.5, "#ffd000");
+      domeGrad.addColorStop(1, "#b87700");
+      ctx.fillStyle = domeGrad;
+      ctx.beginPath();
+      ctx.arc(0, -18, 64, Math.PI, 0, false);
+      ctx.fill();
+      ctx.strokeStyle = "#8a5200";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      // Ingot boat body
+      const boatGrad = ctx.createLinearGradient(-130, -30, 130, 50);
+      boatGrad.addColorStop(0, "#ffea75");
+      boatGrad.addColorStop(0.5, "#ffb700");
+      boatGrad.addColorStop(1, "#c47f00");
+      ctx.fillStyle = boatGrad;
+      ctx.beginPath();
+      ctx.moveTo(-125, -35);
+      ctx.quadraticCurveTo(0, 12, 125, -35);
+      ctx.quadraticCurveTo(95, 55, 0, 55);
+      ctx.quadraticCurveTo(-95, 55, -125, -35);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#a3150a";
+      ctx.font = "700 32px 'DFKai-SB', 'BiauKai', '標楷體', serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("招財進寶", 0, 18);
+      ctx.restore();
+
+      // 2. Steaming Ceramic Teacup (奉茶杯 at bottom-left)
+      const tx = 235, ty = 1355;
+      ctx.save();
+      ctx.translate(tx, ty);
+      // Saucer
+      ctx.fillStyle = "#8c3b1c";
+      ctx.beginPath();
+      ctx.ellipse(0, 38, 105, 22, 0, 0, Math.PI * 2);
+      ctx.fill();
+      // Cup body
+      const cupGrad = ctx.createLinearGradient(-75, -30, 75, 30);
+      cupGrad.addColorStop(0, "#f5f7f2");
+      cupGrad.addColorStop(0.6, "#cfe0c8");
+      cupGrad.addColorStop(1, "#7ca376");
+      ctx.fillStyle = cupGrad;
+      ctx.strokeStyle = "#3f633c";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(-78, -32);
+      ctx.quadraticCurveTo(-68, 35, 0, 35);
+      ctx.quadraticCurveTo(68, 35, 78, -32);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      // Tea liquid
+      ctx.fillStyle = "#d48817";
+      ctx.beginPath();
+      ctx.ellipse(0, -32, 76, 18, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      // Swirling hot steam
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.65)";
+      ctx.lineWidth = 4;
+      for (const sx of [-28, 0, 28]) {
+        ctx.beginPath();
+        ctx.moveTo(sx, -55);
+        ctx.bezierCurveTo(sx - 18, -85, sx + 18, -110, sx - 5, -140);
+        ctx.stroke();
+      }
+      ctx.restore();
+      ctx.restore();
+    }
+
+    // Draw Stamp / Elder Meme Badge (吉祥印章／認同請分享貼紙)
+    function drawTempleOrElderStamp(ctx, W, H, stampMode, styleKey) {
+      let mode = stampMode;
+      if (mode === "auto") {
+        const autoMap = {
+          classic: "none",
+          bagua: "tao",
+          talisman: "tao",
+          redgold: "peace",
+          celadon: "tao",
+          elder_lotus: "peace",
+          elder_peony: "morning",
+          elder_sunrise: "morning",
+          elder_tea: "peace",
+          elder_rainbow: "share"
+        };
+        mode = autoMap[styleKey] || "none";
+      }
+      if (mode === "none") return;
+
+      ctx.save();
+      if (mode === "tao") {
+        const sx = W - 154, sy = 365, sw = 84, sh = 84;
+        ctx.fillStyle = "rgba(182, 32, 22, 0.86)";
+        ctx.fillRect(sx, sy, sw, sh);
+        ctx.strokeStyle = "#fff8ee";
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(sx + 5, sy + 5, sw - 10, sh - 10);
+        ctx.fillStyle = "#fff8ee";
+        ctx.font = "700 28px 'DFKai-SB', 'BiauKai', '標楷體', serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("道法", sx + sw / 2, sy + 26);
+        ctx.fillText("自然", sx + sw / 2, sy + 58);
+      } else if (mode === "peace" || mode === "morning") {
+        const label1 = mode === "peace" ? "平安" : "早安";
+        const label2 = mode === "peace" ? "喜樂" : "吉祥";
+        const cx = W - 118, cy = 402, r = 56;
+        const g = ctx.createRadialGradient(cx - 10, cy - 10, 5, cx, cy, r);
+        g.addColorStop(0, "#ff3b30");
+        g.addColorStop(1, "#a30b00");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = "#ffe66d";
+        ctx.stroke();
+        ctx.fillStyle = "#fff9bf";
+        ctx.font = "700 28px 'DFKai-SB', 'BiauKai', '標楷體', sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(label1, cx, cy - 15);
+        ctx.fillText(label2, cx, cy + 17);
+      } else if (mode === "share") {
+        // Classic Elder Meme Ribbon Badge: 認同請分享
+        const bx = W - 265, by = H - 112, bw = 210, bh = 56;
+        ctx.fillStyle = "#d90429";
+        ctx.strokeStyle = "#ffea00";
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.roundRect(bx, by, bw, bh, 28);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#ffff77";
+        ctx.font = "700 30px 'Noto Sans TC', 'Microsoft JhengHei', sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("❤️ 認同請分享", bx + bw / 2, by + bh / 2);
+      }
+      ctx.restore();
+    }
+
+    // Helper to draw a character either in traditional calligraphy ink or Elder-Meme 3D Double-Outline
+    function drawTempleOrElderChar(ctx, ch, x, y, fillColor, useElder3D, outerStroke = "#fffb8f", shadowColor = "rgba(0,0,0,0.45)") {
+      ctx.save();
+      if (useElder3D) {
+        ctx.lineJoin = "round";
+        ctx.miterLimit = 2;
+        // 3D drop shadow
+        ctx.fillStyle = shadowColor;
+        ctx.fillText(ch, x + 4, y + 5);
+        // Thick glowing outer yellow/white stroke
+        ctx.strokeStyle = outerStroke;
+        ctx.lineWidth = 14;
+        ctx.strokeText(ch, x, y);
+        // Crisp inner white highlight stroke
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 6;
+        ctx.strokeText(ch, x, y);
+      }
+      ctx.fillStyle = fillColor;
+      ctx.fillText(ch, x, y);
+      ctx.restore();
+    }
+
+    // Render the Temple Fortune Slip / Elder Meme on #templeCanvas (998 x 1508 2x resolution)
     async function renderTempleSlip() {
       if (!templeCanvas) return;
       const ctx = templeCanvas.getContext("2d");
@@ -1659,17 +2023,20 @@
       }
 
       const styleKey = state.templeStyle;
+      const isElderStyle = styleKey.startsWith("elder_");
       let inkColor = "#14110e";
+      let headerInkColor = null;
       let circleColor = "#cc1b12";
       let frameColor = "#a86418";
+      let outerHaloColor = "#fff677";
 
-      // 2. Style-specific Background Tints, Frames & Taoist Symbols
+      // 2. Style-specific Background Tints, Frames, Taoist Symbols & Elder-Meme Motifs
       if (styleKey === "classic") {
         // Style 1: Original Classic Parchment (咱台灣 大成宮 exact match)
         inkColor = "#110f0c";
         circleColor = "#d11a10";
       } else if (styleKey === "bagua") {
-        // Style 2: 太極八卦道籤 (Taiji + Eight Trigrams Wheel + Corner Meanders)
+        // Style 2: 太極八卦道籤
         frameColor = "rgba(122, 63, 14, 0.72)";
         ctx.save();
         ctx.strokeStyle = frameColor;
@@ -1678,16 +2045,13 @@
         drawCornerOrnaments(ctx, 44, 58, W - 44, 490, "rgba(122, 63, 14, 0.45)");
         drawCornerOrnaments(ctx, 44, 504, W - 44, H - 56, "rgba(122, 63, 14, 0.45)");
 
-        // Watermark in poem body: Bagua Wheel + Taiji
         drawBaguaWheel(ctx, W / 2, 990, 270, "rgba(122, 63, 14, 0.13)");
         drawTaijiSymbol(ctx, W / 2, 990, 115, "rgba(122, 63, 14, 0.14)", "rgba(255, 243, 214, 0.18)");
-
-        // Small Taiji symbols in top header corners
         drawTaijiSymbol(ctx, 128, 145, 34, "rgba(122, 63, 14, 0.22)", "rgba(255, 243, 214, 0.25)");
         drawTaijiSymbol(ctx, W - 128, 145, 34, "rgba(122, 63, 14, 0.22)", "rgba(255, 243, 214, 0.25)");
         ctx.restore();
       } else if (styleKey === "talisman") {
-        // Style 3: 天師朱砂符籙 (Yellow Talisman Paper + Cinnabar Red Frame + 敕令 + Big Dipper)
+        // Style 3: 天師朱砂符籙
         ctx.save();
         ctx.fillStyle = "rgba(255, 215, 64, 0.26)";
         ctx.fillRect(0, 0, W, H);
@@ -1707,7 +2071,6 @@
         drawCornerOrnaments(ctx, 56, 70, W - 56, 490, "rgba(166, 28, 20, 0.5)");
         drawCornerOrnaments(ctx, 56, 504, W - 56, H - 70, "rgba(166, 28, 20, 0.5)");
 
-        // Taoist Three Pure Ones (三清符頭 V V V) & 敕令 Seal Watermark
         ctx.fillStyle = "rgba(166, 28, 20, 0.16)";
         ctx.strokeStyle = "rgba(166, 28, 20, 0.18)";
         for (const dx of [-55, 0, 55]) {
@@ -1722,21 +2085,19 @@
         ctx.lineWidth = 3;
         ctx.strokeRect(W / 2 - 110, 552, 220, 96);
 
-        // Big Dipper 7-Star Constellation Watermark
         drawBigDipper(ctx, W / 2, 1020, "rgba(166, 28, 20, 0.16)");
         drawBaguaWheel(ctx, W / 2, 1020, 250, "rgba(166, 28, 20, 0.09)");
         ctx.restore();
         inkColor = "#1a0d0a";
         circleColor = "#c4150c";
       } else if (styleKey === "redgold") {
-        // Style 4: 宮廟大紅吉籤 (Temple Vermilion Red + Gold Leaf + Imperial Gold Text)
+        // Style 4: 宮廟大紅吉籤
         ctx.save();
         ctx.globalCompositeOperation = "multiply";
         ctx.fillStyle = "#8f1d16";
         ctx.fillRect(0, 0, W, H);
         ctx.globalCompositeOperation = "source-over";
 
-        // Gold leaf flecks (灑金)
         ctx.fillStyle = "rgba(246, 211, 108, 0.25)";
         let seed = 1337;
         for (let i = 0; i < 140; i++) {
@@ -1771,7 +2132,7 @@
         inkColor = "#fce6a4";
         circleColor = "#ffffff";
       } else if (styleKey === "celadon") {
-        // Style 5: 青玄道觀仙籤 (Celadon Jade Xuan Paper + 道法自然 Vermilion Seal)
+        // Style 5: 青玄道觀仙籤
         ctx.save();
         ctx.fillStyle = "rgba(222, 234, 224, 0.78)";
         ctx.fillRect(0, 0, W, H);
@@ -1792,25 +2153,271 @@
         drawCornerOrnaments(ctx, 56, 504, W - 56, H - 70, "rgba(46, 66, 59, 0.4)");
         drawBaguaWheel(ctx, W / 2, 990, 260, "rgba(46, 66, 59, 0.09)");
         drawTaijiSymbol(ctx, W / 2, 990, 108, "rgba(46, 66, 59, 0.11)", "rgba(255, 255, 255, 0.22)");
-
-        // Cinnabar Seal Stamp (道法自然)
-        const sx = W - 158, sy = 365, sw = 82, sh = 82;
-        ctx.fillStyle = "rgba(182, 32, 22, 0.82)";
-        ctx.fillRect(sx, sy, sw, sh);
-        ctx.strokeStyle = "#f2f5f1";
-        ctx.lineWidth = 2.5;
-        ctx.strokeRect(sx + 5, sy + 5, sw - 10, sh - 10);
-        ctx.fillStyle = "#f2f5f1";
-        ctx.font = "700 28px 'DFKai-SB', 'BiauKai', '標楷體', serif";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText("道法", sx + sw / 2, sy + 26);
-        ctx.fillText("自然", sx + sw / 2, sy + 58);
         ctx.restore();
 
         inkColor = "#182420";
         circleColor = "#c71f16";
+      } else if (styleKey === "elder_lotus") {
+        // Style 6: 🪷 蓮花佛光長輩圖 (Pink Lotus Pond + Golden Buddha Halo + Dew)
+        ctx.save();
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+        bgGrad.addColorStop(0, "#ffdde8");
+        bgGrad.addColorStop(0.35, "#fff4bd");
+        bgGrad.addColorStop(0.72, "#d8f5d0");
+        bgGrad.addColorStop(1, "#72c998");
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // 24-Ray Golden Buddha Halo (萬丈佛光放射金芒)
+        ctx.save();
+        ctx.translate(W / 2, 960);
+        for (let i = 0; i < 24; i++) {
+          ctx.rotate((Math.PI * 2) / 24);
+          const rayGrad = ctx.createLinearGradient(0, 0, 0, -900);
+          rayGrad.addColorStop(0, "rgba(255, 230, 80, 0.42)");
+          rayGrad.addColorStop(1, "rgba(255, 230, 80, 0)");
+          ctx.fillStyle = rayGrad;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(-42, -900);
+          ctx.lineTo(42, -900);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // Central Halo Rings
+        const haloGrad = ctx.createRadialGradient(W / 2, 960, 40, W / 2, 960, 420);
+        haloGrad.addColorStop(0, "rgba(255, 248, 170, 0.65)");
+        haloGrad.addColorStop(0.6, "rgba(255, 210, 80, 0.22)");
+        haloGrad.addColorStop(1, "rgba(255, 210, 80, 0)");
+        ctx.fillStyle = haloGrad;
+        ctx.beginPath();
+        ctx.arc(W / 2, 960, 420, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Blooming Pink Lotuses at bottom and faint watermark in center
+        drawLotusFlower(ctx, W / 2, 1020, 1.45, 0.22);
+        drawLotusFlower(ctx, 210, 1410, 0.85, 0.92);
+        drawLotusFlower(ctx, 790, 1410, 0.85, 0.92);
+        drawLotusFlower(ctx, W / 2, 1435, 1.05, 0.96);
+
+        // Golden Elder Frame
+        ctx.strokeStyle = "#d49b00";
+        ctx.lineWidth = 12;
+        ctx.strokeRect(36, 48, W - 72, H - 96);
+        ctx.strokeStyle = "#fff6a8";
+        ctx.lineWidth = 4;
+        ctx.strokeRect(48, 60, W - 96, H - 120);
+        ctx.beginPath();
+        ctx.lineWidth = 8;
+        ctx.strokeStyle = "#d49b00";
+        ctx.moveTo(36, 496);
+        ctx.lineTo(W - 36, 496);
+        ctx.stroke();
+        ctx.restore();
+
+        headerInkColor = "#b8004f";
+        inkColor = "#8f003b";
+        outerHaloColor = "#fff248";
+        circleColor = "#ff002b";
+      } else if (styleKey === "elder_peony") {
+        // Style 7: 🌺 花開富貴牡丹圖 (Red & Pink Blooming Peonies + Golden Butterflies)
+        ctx.save();
+        const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+        bgGrad.addColorStop(0, "#fff0c4");
+        bgGrad.addColorStop(0.5, "#ffe0d8");
+        bgGrad.addColorStop(1, "#ffc2d1");
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Large Watermark Peony in center + vivid Peony clusters in corners
+        drawPeonyFlower(ctx, W / 2, 960, 290, "#e6194b", "#ffb3c6", 0.14);
+        drawPeonyFlower(ctx, 115, 115, 115, "#d90429", "#ffccd5", 0.88);
+        drawPeonyFlower(ctx, W - 115, 115, 110, "#e01e68", "#ffe5ec", 0.88);
+        drawPeonyFlower(ctx, 130, H - 120, 135, "#c9184a", "#ffccd5", 0.92);
+        drawPeonyFlower(ctx, W - 130, H - 120, 135, "#d90429", "#ffb3c6", 0.92);
+        drawPeonyFlower(ctx, W / 2, H - 95, 115, "#ff4d6d", "#fff0f3", 0.9);
+
+        // Fluttering Golden Butterflies
+        drawGoldenButterfly(ctx, 175, 425, 0.95, -0.35);
+        drawGoldenButterfly(ctx, W - 165, 595, 0.9, 0.4);
+
+        // Ruby-Gold Frame
+        ctx.strokeStyle = "#b80028";
+        ctx.lineWidth = 12;
+        ctx.strokeRect(38, 50, W - 76, H - 100);
+        ctx.strokeStyle = "#ffd700";
+        ctx.lineWidth = 4;
+        ctx.strokeRect(48, 60, W - 96, H - 120);
+        ctx.beginPath();
+        ctx.lineWidth = 8;
+        ctx.strokeStyle = "#b80028";
+        ctx.moveTo(38, 496);
+        ctx.lineTo(W - 38, 496);
+        ctx.stroke();
+        ctx.restore();
+
+        headerInkColor = "#c4001d";
+        inkColor = "#7a001e";
+        outerHaloColor = "#ffea54";
+        circleColor = "#e60012";
+      } else if (styleKey === "elder_sunrise") {
+        // Style 8: 🌅 日出高山雲海圖 (Sunrise Glow + Layered Mountains + Sea of Clouds + Cranes)
+        ctx.save();
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, H);
+        skyGrad.addColorStop(0, "#ff9e44");
+        skyGrad.addColorStop(0.32, "#ffe680");
+        skyGrad.addColorStop(0.65, "#d8f3dc");
+        skyGrad.addColorStop(1, "#52b788");
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Rising Golden Sun
+        const sunGrad = ctx.createRadialGradient(W / 2, 520, 20, W / 2, 520, 260);
+        sunGrad.addColorStop(0, "rgba(255, 255, 210, 0.95)");
+        sunGrad.addColorStop(0.45, "rgba(255, 180, 40, 0.55)");
+        sunGrad.addColorStop(1, "rgba(255, 140, 0, 0)");
+        ctx.fillStyle = sunGrad;
+        ctx.beginPath();
+        ctx.arc(W / 2, 520, 260, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Layered Misty Mountain Ridges (層巒疊翠高山)
+        const ridges = [
+          { yBase: 1180, color: "rgba(64, 145, 108, 0.35)", peaks: [[0, 1220], [240, 1060], [520, 1170], [780, 1030], [W, 1190]] },
+          { yBase: 1320, color: "rgba(45, 106, 79, 0.55)",  peaks: [[0, 1310], [190, 1180], [490, 1290], [730, 1160], [W, 1300]] },
+          { yBase: 1450, color: "rgba(27, 67, 50, 0.78)",   peaks: [[0, 1420], [310, 1290], [640, 1380], [880, 1270], [W, 1410]] }
+        ];
+        ridges.forEach(rg => {
+          ctx.fillStyle = rg.color;
+          ctx.beginPath();
+          ctx.moveTo(0, H);
+          rg.peaks.forEach(([px, py]) => ctx.lineTo(px, py));
+          ctx.lineTo(W, H);
+          ctx.closePath();
+          ctx.fill();
+        });
+
+        // Auspicious Flying Cranes (雙鶴飛翔)
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.85)";
+        ctx.lineWidth = 5;
+        for (const [cx, cy, s] of [[210, 560, 1], [310, 520, 0.75], [780, 550, 0.9]]) {
+          ctx.beginPath();
+          ctx.moveTo(cx - 35 * s, cy + 10 * s);
+          ctx.quadraticCurveTo(cx - 12 * s, cy - 18 * s, cx, cy);
+          ctx.quadraticCurveTo(cx + 12 * s, cy - 18 * s, cx + 35 * s, cy + 10 * s);
+          ctx.stroke();
+        }
+
+        // Frame
+        ctx.strokeStyle = "#b55400";
+        ctx.lineWidth = 12;
+        ctx.strokeRect(38, 50, W - 76, H - 100);
+        ctx.beginPath();
+        ctx.lineWidth = 8;
+        ctx.moveTo(38, 496);
+        ctx.lineTo(W - 38, 496);
+        ctx.stroke();
+        ctx.restore();
+
+        headerInkColor = "#a8001a";
+        inkColor = "#0a2e5c";
+        outerHaloColor = "#ffffff";
+        circleColor = "#e60012";
+      } else if (styleKey === "elder_tea") {
+        // Style 9: 🍵 溫馨奉茶金元寶 (Warm Morning Tea + Golden Ingot + Plum Blossoms)
+        ctx.save();
+        const teaBg = ctx.createLinearGradient(0, 0, 0, H);
+        teaBg.addColorStop(0, "#fff6cc");
+        teaBg.addColorStop(0.5, "#f7e3af");
+        teaBg.addColorStop(1, "#e2be78");
+        ctx.fillStyle = teaBg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Soft warm bokeh circles
+        ctx.fillStyle = "rgba(255, 255, 255, 0.28)";
+        for (const [bx, by, br] of [[180, 300, 90], [820, 260, 110], [500, 820, 180], [220, 1020, 120], [780, 960, 140]]) {
+          ctx.beginPath();
+          ctx.arc(bx, by, br, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Draw Steaming Teacup & Golden Ingot at bottom
+        drawTeacupAndIngot(ctx, W, H);
+
+        // Red Plum Blossoms in top corners (報春紅梅)
+        drawPeonyFlower(ctx, 110, 105, 52, "#e6194b", "#ffd6e0", 0.85);
+        drawPeonyFlower(ctx, 185, 85, 36, "#ff4d6d", "#fff0f3", 0.85);
+        drawPeonyFlower(ctx, W - 110, 105, 52, "#e6194b", "#ffd6e0", 0.85);
+
+        ctx.strokeStyle = "#7f4f24";
+        ctx.lineWidth = 12;
+        ctx.strokeRect(38, 50, W - 76, H - 100);
+        ctx.beginPath();
+        ctx.lineWidth = 8;
+        ctx.moveTo(38, 496);
+        ctx.lineTo(W - 38, 496);
+        ctx.stroke();
+        ctx.restore();
+
+        headerInkColor = "#9e001c";
+        inkColor = "#14452f";
+        outerHaloColor = "#fff77a";
+        circleColor = "#d90429";
+      } else if (styleKey === "elder_rainbow") {
+        // Style 10: 🌈 七彩霓虹認同分享 (Rainbow Gradient + Sparkling Stars + Roses)
+        ctx.save();
+        const rbGrad = ctx.createLinearGradient(0, 0, W, H);
+        rbGrad.addColorStop(0, "#ff99c8");
+        rbGrad.addColorStop(0.22, "#fcf6bd");
+        rbGrad.addColorStop(0.45, "#d0f4de");
+        rbGrad.addColorStop(0.7, "#a9def9");
+        rbGrad.addColorStop(1, "#e4c1f9");
+        ctx.fillStyle = rbGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Sparkling 4-Point Stars
+        ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
+        for (const [sx, sy, sr] of [[120, 220, 26], [870, 190, 30], [140, 740, 24], [860, 820, 28], [490, 560, 32]]) {
+          ctx.beginPath();
+          ctx.moveTo(sx, sy - sr);
+          ctx.quadraticCurveTo(sx, sy, sx + sr, sy);
+          ctx.quadraticCurveTo(sx, sy, sx, sy + sr);
+          ctx.quadraticCurveTo(sx, sy, sx - sr, sy);
+          ctx.quadraticCurveTo(sx, sy, sx, sy - sr);
+          ctx.fill();
+        }
+
+        // Corner Roses
+        drawPeonyFlower(ctx, 115, H - 115, 95, "#ff0a54", "#ffccd5", 0.9);
+        drawPeonyFlower(ctx, 235, H - 95, 70, "#ff477e", "#ffe5ec", 0.85);
+
+        ctx.strokeStyle = "#d90429";
+        ctx.lineWidth = 12;
+        ctx.strokeRect(38, 50, W - 76, H - 100);
+        ctx.strokeStyle = "#ffea00";
+        ctx.lineWidth = 4;
+        ctx.strokeRect(48, 60, W - 96, H - 120);
+        ctx.beginPath();
+        ctx.lineWidth = 8;
+        ctx.strokeStyle = "#d90429";
+        ctx.moveTo(38, 496);
+        ctx.lineTo(W - 38, 496);
+        ctx.stroke();
+        ctx.restore();
+
+        headerInkColor = "#c90035";
+        inkColor = "#4a0072";
+        outerHaloColor = "#ffea47";
+        circleColor = "#ff002b";
       }
+
+      // Draw Optional Stamp / Elder Meme Badge
+      drawTempleOrElderStamp(ctx, W, H, state.templeStamp, styleKey);
+
+      // Determine whether to use Elder-Meme 3D Double-Outline Typography
+      const useElder3D = state.templeTextEffect === "elder" || (state.templeTextEffect === "auto" && isElderStyle);
 
       // 3. Draw Top Header (1 or 2 lines, e.g., "咱台灣" / "大成宮")
       ctx.save();
@@ -1819,9 +2426,10 @@
       const headerPx = Math.round(state.templeTitleSize * 2.15);
       const headerFont = `'DFKai-SB', 'BiauKai', '標楷體', 'Kaiti TC', ${state.hanziFont}`;
       ctx.font = `700 ${headerPx}px ${headerFont}`;
-      ctx.fillStyle = inkColor;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
+
+      const finalHeaderColor = headerInkColor || (useElder3D ? "#c40026" : inkColor);
 
       function drawSpacedHorizontalText(text, centerX, centerY, spacing) {
         const chars = Array.from(text);
@@ -1829,7 +2437,7 @@
         const totalW = (chars.length - 1) * spacing;
         const startX = centerX - totalW / 2;
         chars.forEach((ch, idx) => {
-          ctx.fillText(ch, startX + idx * spacing, centerY);
+          drawTempleOrElderChar(ctx, ch, startX + idx * spacing, centerY, finalHeaderColor, useElder3D, outerHaloColor);
         });
       }
 
@@ -1850,7 +2458,7 @@
       const numCols = Math.max(1, cleanCols.length);
       const maxRows = Math.max(7, ...cleanCols.map(c => c.length));
 
-      // Column X positions across [215 .. 783]
+      // Column X positions across [225 .. 773]
       const colStartX = 225;
       const colEndX = 773;
       const rowStartY = 588;
@@ -1859,10 +2467,11 @@
       const bodyPx = Math.round(state.hanziSize * 2.55);
       const bodyFont = `'DFKai-SB', 'BiauKai', '標楷體', 'Kaiti TC', ${state.hanziFont}`;
       ctx.save();
-      ctx.font = `600 ${bodyPx}px ${bodyFont}`;
+      ctx.font = `700 ${bodyPx}px ${bodyFont}`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
 
+      const finalBodyColor = (useElder3D && !isElderStyle && styleKey !== "redgold") ? "#9e001f" : inkColor;
       state.templeHitBoxes = [];
 
       for (let c = 0; c < numCols; c++) {
@@ -1878,8 +2487,7 @@
             : rowStartY + (r * (rowEndY - rowStartY)) / (maxRows - 1);
 
           const ch = colChars[r];
-          ctx.fillStyle = inkColor;
-          ctx.fillText(ch, cx, cy);
+          drawTempleOrElderChar(ctx, ch, cx, cy, finalBodyColor, useElder3D, outerHaloColor);
 
           const circleRadius = Math.max(48, bodyPx * 0.66);
           state.templeHitBoxes.push({
@@ -1893,14 +2501,14 @@
           if (state.templeCircles.has(`${c},${r}`)) {
             ctx.save();
             ctx.strokeStyle = circleColor;
-            ctx.lineWidth = 4.2;
+            ctx.lineWidth = 4.6;
             ctx.beginPath();
             ctx.arc(cx, cy - 2, circleRadius, 0, Math.PI * 2);
             ctx.stroke();
 
             // Subtle second brush pass for authentic hand-circled look
             ctx.globalAlpha = 0.55;
-            ctx.lineWidth = 2.4;
+            ctx.lineWidth = 2.6;
             ctx.beginPath();
             ctx.ellipse(cx + 1.5, cy - 1, circleRadius * 1.02, circleRadius * 0.97, 0.18, 0, Math.PI * 2);
             ctx.stroke();
@@ -2066,7 +2674,7 @@
     templeTitleDecBtn.addEventListener("click", () => setTempleTitleSize(state.templeTitleSize - 2));
     templeTitleIncBtn.addEventListener("click", () => setTempleTitleSize(state.templeTitleSize + 2));
 
-    // 5 Temple & Taoist Background Styles
+    // 5 Temple & Taoist + 5 Elder Meme Background Styles
     document.querySelectorAll("#templeStyleGroup .temple-style-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("#templeStyleGroup .temple-style-btn").forEach(b => b.classList.remove("active"));
@@ -2074,6 +2682,16 @@
         state.templeStyle = btn.dataset.value;
         renderTempleSlip();
       });
+    });
+
+    templeTextEffectSelect.addEventListener("change", () => {
+      state.templeTextEffect = templeTextEffectSelect.value;
+      renderTempleSlip();
+    });
+
+    templeStampSelect.addEventListener("change", () => {
+      state.templeStamp = templeStampSelect.value;
+      renderTempleSlip();
     });
 
     // Click on Temple Canvas to toggle Vermilion Red Circle on any character
