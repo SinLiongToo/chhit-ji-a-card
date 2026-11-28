@@ -907,6 +907,35 @@
           </div>
         </div>
 
+        <div class="inline-font-box" style="margin-top: 4px;">
+          <label class="field-label">
+            <span>🎨 文字與紅圈顏色自訂</span>
+            <button type="button" class="btn btn-secondary" id="resetTempleColorsBtn" style="padding:2px 8px; font-size:0.75rem;">
+              ↺ 還原此背景預設色
+            </button>
+          </label>
+          <div class="control-row">
+            <div>
+              <span class="hint" style="font-size:0.75rem;">上方籤頭文字色</span>
+              <input type="color" id="templeHeaderColorInput" value="#110f0c" title="上方籤頭文字顏色" />
+            </div>
+            <div>
+              <span class="hint" style="font-size:0.75rem;">下方詩句漢字色</span>
+              <input type="color" id="templeBodyColorInput" value="#110f0c" title="下方詩句漢字顏色" />
+            </div>
+          </div>
+          <div class="control-row">
+            <div>
+              <span class="hint" style="font-size:0.75rem;">立體字外框鑲邊色</span>
+              <input type="color" id="templeHaloColorInput" value="#fff677" title="長輩圖立體字外框鑲邊顏色" />
+            </div>
+            <div>
+              <span class="hint" style="font-size:0.75rem;">重點字圓圈顏色</span>
+              <input type="color" id="templeCircleColorInput" value="#d11a10" title="重點字圓圈顏色" />
+            </div>
+          </div>
+        </div>
+
         <label class="field-label" style="margin-top: 4px;">
           <span>直排方向</span>
         </label>
@@ -1226,9 +1255,14 @@
       templeTitle1: "咱台灣",
       templeTitle2: "大成宮",
       templeTitleSize: 56,
-      templeStyle: "classic",    // 'classic'|'bagua'|'talisman'|'redgold'|'celadon'|'elder_lotus'|'elder_peony'|'elder_sunrise'|'elder_tea'|'elder_rainbow'
+      templeStyle: "classic",    // 'classic'|'bagua'|'talisman'|'redgold'|'celadon'|'elder_lotus'|'elder_peony'|'elder_sunrise'|'elder_tea'|'elder_rainbow'|'zen_*'
       templeTextEffect: "auto",  // 'auto' | 'elder' | 'plain'
-      templeStamp: "auto",       // 'auto' | 'share' | 'peace' | 'morning' | 'tao' | 'none'
+      templeStamp: "auto",       // 'auto' | 'share' | 'peace' | 'morning' | 'tao' | 'zen_*' | 'none'
+      templeCustomColors: false,
+      templeHeaderColor: "#110f0c",
+      templeBodyColor: "#110f0c",
+      templeHaloColor: "#fff677",
+      templeCircleColor: "#d11a10",
       templeDir: "ltr",          // 'ltr' | 'rtl'
       templeCircles: new Set(["0,2", "0,3", "0,5", "0,6"]), // "col,row" coordinates
       templeHitBoxes: []
@@ -1254,6 +1288,11 @@
     const templeTitleIncBtn = document.getElementById("templeTitleIncBtn");
     const templeTextEffectSelect = document.getElementById("templeTextEffectSelect");
     const templeStampSelect = document.getElementById("templeStampSelect");
+    const templeHeaderColorInput = document.getElementById("templeHeaderColorInput");
+    const templeBodyColorInput = document.getElementById("templeBodyColorInput");
+    const templeHaloColorInput = document.getElementById("templeHaloColorInput");
+    const templeCircleColorInput = document.getElementById("templeCircleColorInput");
+    const resetTempleColorsBtn = document.getElementById("resetTempleColorsBtn");
     const imageFileInput = document.getElementById("imageFileInput");
     const uploadDropZone = document.getElementById("uploadDropZone");
     const imgWidthRange = document.getElementById("imgWidthRange");
@@ -2814,6 +2853,25 @@
       // Determine whether to use Elder-Meme 3D Double-Outline Typography
       const useElder3D = state.templeTextEffect === "elder" || (state.templeTextEffect === "auto" && isElderStyle);
 
+      const defaultHeaderHex = headerInkColor || (useElder3D ? "#c40026" : inkColor);
+      const defaultBodyHex = (useElder3D && !isElderStyle && styleKey !== "redgold") ? "#9e001f" : inkColor;
+
+      if (!state.templeCustomColors) {
+        state.templeHeaderColor = defaultHeaderHex;
+        state.templeBodyColor = defaultBodyHex;
+        state.templeHaloColor = outerHaloColor;
+        state.templeCircleColor = circleColor;
+        if (templeHeaderColorInput) templeHeaderColorInput.value = defaultHeaderHex;
+        if (templeBodyColorInput) templeBodyColorInput.value = defaultBodyHex;
+        if (templeHaloColorInput) templeHaloColorInput.value = outerHaloColor;
+        if (templeCircleColorInput) templeCircleColorInput.value = circleColor;
+      }
+
+      const finalHeaderColor = state.templeCustomColors ? state.templeHeaderColor : defaultHeaderHex;
+      const finalBodyColor = state.templeCustomColors ? state.templeBodyColor : defaultBodyHex;
+      const finalHaloColor = state.templeCustomColors ? state.templeHaloColor : outerHaloColor;
+      const finalCircleColor = state.templeCustomColors ? state.templeCircleColor : circleColor;
+
       // 3. Draw Top Header (1 or 2 lines, e.g., "咱台灣" / "大成宮")
       ctx.save();
       const t1 = (state.templeTitle1 || "").trim();
@@ -2824,15 +2882,13 @@
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
 
-      const finalHeaderColor = headerInkColor || (useElder3D ? "#c40026" : inkColor);
-
       function drawSpacedHorizontalText(text, centerX, centerY, spacing) {
         const chars = Array.from(text);
         if (chars.length === 0) return;
         const totalW = (chars.length - 1) * spacing;
         const startX = centerX - totalW / 2;
         chars.forEach((ch, idx) => {
-          drawTempleOrElderChar(ctx, ch, startX + idx * spacing, centerY, finalHeaderColor, useElder3D, outerHaloColor);
+          drawTempleOrElderChar(ctx, ch, startX + idx * spacing, centerY, finalHeaderColor, useElder3D, finalHaloColor);
         });
       }
 
@@ -2866,7 +2922,6 @@
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
 
-      const finalBodyColor = (useElder3D && !isElderStyle && styleKey !== "redgold") ? "#9e001f" : inkColor;
       state.templeHitBoxes = [];
 
       for (let c = 0; c < numCols; c++) {
@@ -2882,7 +2937,7 @@
             : rowStartY + (r * (rowEndY - rowStartY)) / (maxRows - 1);
 
           const ch = colChars[r];
-          drawTempleOrElderChar(ctx, ch, cx, cy, finalBodyColor, useElder3D, outerHaloColor);
+          drawTempleOrElderChar(ctx, ch, cx, cy, finalBodyColor, useElder3D, finalHaloColor);
 
           const circleRadius = Math.max(48, bodyPx * 0.66);
           state.templeHitBoxes.push({
@@ -2895,7 +2950,7 @@
           // Draw hand-drawn style Vermilion Red Circle if active
           if (state.templeCircles.has(`${c},${r}`)) {
             ctx.save();
-            ctx.strokeStyle = circleColor;
+            ctx.strokeStyle = finalCircleColor;
             ctx.lineWidth = 4.6;
             ctx.beginPath();
             ctx.arc(cx, cy - 2, circleRadius, 0, Math.PI * 2);
@@ -3069,12 +3124,13 @@
     templeTitleDecBtn.addEventListener("click", () => setTempleTitleSize(state.templeTitleSize - 2));
     templeTitleIncBtn.addEventListener("click", () => setTempleTitleSize(state.templeTitleSize + 2));
 
-    // 5 Temple & Taoist + 5 Elder Meme Background Styles
+    // 5 Temple & Taoist + 5 Elder Meme + 5 Landscape/Zen Background Styles
     document.querySelectorAll("#templeStyleGroup .temple-style-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("#templeStyleGroup .temple-style-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         state.templeStyle = btn.dataset.value;
+        state.templeCustomColors = false;
         renderTempleSlip();
       });
     });
@@ -3087,6 +3143,36 @@
     templeStampSelect.addEventListener("change", () => {
       state.templeStamp = templeStampSelect.value;
       renderTempleSlip();
+    });
+
+    templeHeaderColorInput.addEventListener("input", () => {
+      state.templeCustomColors = true;
+      state.templeHeaderColor = templeHeaderColorInput.value;
+      renderTempleSlip();
+    });
+
+    templeBodyColorInput.addEventListener("input", () => {
+      state.templeCustomColors = true;
+      state.templeBodyColor = templeBodyColorInput.value;
+      renderTempleSlip();
+    });
+
+    templeHaloColorInput.addEventListener("input", () => {
+      state.templeCustomColors = true;
+      state.templeHaloColor = templeHaloColorInput.value;
+      renderTempleSlip();
+    });
+
+    templeCircleColorInput.addEventListener("input", () => {
+      state.templeCustomColors = true;
+      state.templeCircleColor = templeCircleColorInput.value;
+      renderTempleSlip();
+    });
+
+    resetTempleColorsBtn.addEventListener("click", () => {
+      state.templeCustomColors = false;
+      renderTempleSlip();
+      showToast("已還原此背景的預設文字與紅圈顏色");
     });
 
     // Click on Temple Canvas to toggle Vermilion Red Circle on any character
